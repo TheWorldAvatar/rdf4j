@@ -45,6 +45,7 @@ import org.apache.http.auth.UsernamePasswordCredentials;
 import org.apache.http.client.AuthCache;
 import org.apache.http.client.CredentialsProvider;
 import org.apache.http.client.HttpClient;
+import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
@@ -505,6 +506,11 @@ public class SPARQLProtocolSession implements HttpClientDependent, AutoCloseable
 		} catch (URISyntaxException e) {
 			throw new AssertionError(e);
 		}
+		RequestConfig config = RequestConfig.custom()
+				.setConnectTimeout(Integer.MAX_VALUE)
+				.setConnectionRequestTimeout(Integer.MAX_VALUE)
+				.setSocketTimeout(Integer.MAX_VALUE)
+				.build();
 		if (shouldUsePost(queryUrlWithParams)) {
 			// we just built up a URL for nothing. oh well.
 			// It's probably not much overhead against
@@ -512,9 +518,12 @@ public class SPARQLProtocolSession implements HttpClientDependent, AutoCloseable
 			HttpPost postMethod = new HttpPost(getQueryURL());
 			postMethod.setHeader("Content-Type", Protocol.FORM_MIME_TYPE + "; charset=utf-8");
 			postMethod.setEntity(new UrlEncodedFormEntity(queryParams, UTF8));
+			postMethod.setConfig(config);
 			method = postMethod;
 		} else {
-			method = new HttpGet(queryUrlWithParams);
+			HttpGet getMethod = new HttpGet(queryUrlWithParams);
+			getMethod.setConfig(config);
+			method = getMethod;
 		}
 		// functionality to provide custom http headers as required by the
 		// applications
