@@ -18,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import java.io.Serializable;
 import java.lang.classfile.ClassFile;
 import java.lang.constant.ClassDesc;
 import java.lang.constant.MethodTypeDesc;
@@ -174,7 +175,7 @@ class EmptyIterationCompatibilityTest {
 			assertSame(values, DualUnionIteration.getWildcardInstance(empty, values));
 			assertSame(values, DualUnionIteration.getWildcardInstance(values, empty));
 			assertSame(values,
-					DualUnionIteration.getWildcardInstance(empty,
+					DualUnionIteration.<Serializable>getWildcardInstance(empty,
 							DualUnionIteration.getWildcardInstance(values, empty)));
 			assertSame(values, DualUnionIteration.getWildcardInstance(Comparator.comparing(Object::toString),
 					empty, values));
