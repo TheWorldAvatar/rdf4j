@@ -42,7 +42,7 @@ public class FedXConfig {
 
 	private int boundJoinBlockSize = 25;
 
-	private int enforceMaxQueryTime = 30;
+	private int enforceMaxQueryTime = 600;
 
 	private boolean enableServiceAsBoundJoin = true;
 
@@ -58,7 +58,7 @@ public class FedXConfig {
 
 	private boolean includeInferredDefault = true;
 
-	private boolean enableGroupedSourceSelection = true;
+	private boolean enableGroupedSourceSelection = false;
 
 	/**
 	 * Enable support for RDF 1.2 triple term queries

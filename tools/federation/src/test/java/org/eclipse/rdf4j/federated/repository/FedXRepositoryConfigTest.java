@@ -136,7 +136,7 @@ public class FedXRepositoryConfigTest {
 			FedXConfig config = repoConfig.getConfig();
 
 			// expecting defaults
-			assertThat(config.getEnforceMaxQueryTime()).isEqualTo(30);
+			assertThat(config.getEnforceMaxQueryTime()).isEqualTo(600);
 			assertThat(config.isEnableMonitoring()).isFalse();
 			assertThat(config.isLogQueryPlan()).isFalse();
 			assertThat(config.isDebugQueryPlan()).isFalse();
@@ -271,7 +271,7 @@ public class FedXRepositoryConfigTest {
 			assertThat(
 					Models.objectLiteral(
 							export.getStatements(configNode, FedXRepositoryConfig.CONFIG_ENFORCE_MAX_QUERY_TIME, null)))
-									.hasValueSatisfying(v -> assertThat(v.intValue()).isEqualTo(30));
+									.hasValueSatisfying(v -> assertThat(v.intValue()).isEqualTo(600));
 			assertThat(
 					Models.objectLiteral(
 							export.getStatements(configNode, FedXRepositoryConfig.CONFIG_ENABLE_SERVICE_AS_BOUND_JOIN,
